@@ -1,0 +1,22 @@
+services:
+  bdd:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: kalpe
+      POSTGRES_DB: kalpe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [donnees_bdd:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kalpe"]
+      interval: 2s
+      retries: 30
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://kalpe:${POSTGRES_PASSWORD}@bdd:5432/kalpe
+    ports: ["8000:8000"]
+    depends_on:
+      bdd: {condition: service_healthy}
+volumes:
+  donnees_bdd:
