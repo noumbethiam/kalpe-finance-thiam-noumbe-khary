@@ -1,0 +1,91 @@
+Référence;Date;Opération;Libellé;Sens;Montant
+OM0370074;01/01/2026 10:34;paiement_marchand;achat garage pikine 2;Débit;8 600 FCFA
+OM0372650;04/01/2026 20:50;paiement_facture;WOYOFAL COMPTEUR 70624;Débit;17 700 FCFA
+OM0375764;09/01/2026 14:12;paiement_facture;Recharge Woyofal;Débit;17 000 FCFA
+OM0376643;10/01/2026 18:29;achat_credit;Pass internet 1 Go;Débit;3 400 FCFA
+OM0376682;10/01/2026 19:55;paiement_marchand;Plage Ouakam 4 Rufisque;Débit;1 775 FCFA
+OM0377075;11/01/2026 14:45;paiement_marchand;paiement marchand boucherie ngor;Débit;6 900 FCFA
+OM0378702;14/01/2026 12:04;paiement_marchand;Station Shop Baobab Guédiawaye;Débit;9 800 FCFA
+OM0383916;23/01/2026 09:49;transfert_envoye;envoi 77*****85 tabaski;Débit;37 500 FCFA
+OM0385421;25/01/2026 16:49;paiement_marchand;SALLE DE SPORT KEUR-MASSAR;Débit;7 900 FCFA
+OM0390547;02/02/2026 09:59;transfert_envoye;taxi Aminata T.;Débit;3 400 FCFA
+OM0391204;03/02/2026 08:00;paiement_marchand;PAIEMENT MARCHAND STATION SHOP BAOBAB;Débit;18 300 FCFA
+OM0392536;04/02/2026 18:16;paiement_marchand;PAIEMENT MARCHAND MARCHE RUFISQUE;Débit;13 000 FCFA
+OM0394301;07/02/2026 11:26;paiement_marchand;PAIEMENT STATION MERMOZ;Débit;4 300 FCFA
+OM0395876;09/02/2026 13:55;paiement_marchand;ACHAT STATION NGOR 7;Débit;5 200 FCFA
+OM0397909;12/02/2026 12:58;achat_credit;RECH. 76**.;Débit;4 100 FCFA
+OM0399549;14/02/2026 17:30;transfert_envoye;trna. à marème s. tissu;Débit;9 600 FCFA
+OM0404762;22/02/2026 19:23;achat_credit;ACAT CRÉDIT 76*****62;Débit;2 900 FCFA
+OM0404803;22/02/2026 22:44;paiement_marchand;Achat Marche Rufisque;Débit;3 700 FCFA
+OM0405017;23/02/2026 12:17;achat_credit;Pass internet 5 Go;Débit;2 800 FCFA
+OM0405960;24/02/2026 15:51;paiement_marchand;PAIEMENT PIZZERIA PAPE 5;Débit;3 800 FCFA
+OM0406018;24/02/2026 16:49;paiement_marchand;Pizzeria Pape 5;Débit;3 300 FCFA
+OM0414326;08/03/2026 10:37;paiement_marchand;espace pikine rufisque;Débit;9 100 FCFA
+OM0415458;09/03/2026 18:07;paiement_marchand;CB MARHCE MERMOZ 4;Débit;6 700 FCFA
+OM0416766;11/03/2026 19:56;paiement_facture;Woyofal compteur 28758;Débit;14 300 FCFA
+OM0420790;18/03/2026 13:41;achat_credit;recharge 76*****24;Débit;7 300 FCFA
+OM0422074;20/03/2026 14:10;paiement_marchand;CB Plage Ouakam 4;Débit;4 000 FCFA
+OM0422103;20/03/2026 14:44;transfert_envoye;envoi 76*****82;Débit;1 675 FCFA
+OM0423652;23/03/2026 08:09;paiement_marchand;PAIEMENT MARCHAND BOUCHERIE NGOR;Débit;6 200 FCFA
+OM0424083;23/03/2026 16:10;paiement_facture;Recharge Woyofal;Débit;21 500 FCFA
+OM0424880;24/03/2026 19:49;retrait;Retrait point de vente;Débit;38 500 FCFA
+OM0425077;25/03/2026 11:17;paiement_marchand;CB Grande Surface Teranga;Débit;5 300 FCFA
+OM0425538;25/03/2026 21:52;paiement_marchand;CB Groupe Lo;Débit;1 850 FCFA
+OM0427392;28/03/2026 16:09;paiement_facture;Paiement SENEAU;Débit;22 000 FCFA
+OM0427651;29/03/2026 07:08;paiement_marchand;Achat Groupe Lo;Débit;6 400 FCFA
+OM0430791;02/04/2026 11:00;achat_credit;RECHARGE 76**.;Débit;7 200 FCFA
+OM0432082;04/04/2026 08:01;retrait;Retrait point de vente;Débit;43 500 FCFA
+OM0433123;05/04/2026 14:27;paiement_marchand;paiement marchand restaurant awa;Débit;6 200 FCFA
+OM0433535;06/04/2026 09:26;transfert_envoye;transfert a mareme s. taxi;Débit;5 500 FCFA
+OM0434243;07/04/2026 10:53;paiement_marchand;paiement marchand station ngor 7;Débit;9 300 FCFA
+OM0434522;07/04/2026 14:57;transfert_envoye;Transfert à aMmadou F. loyer;Débit;81 000 FCFA
+OM0435602;09/04/2026 09:56;paiement_marchand;achat dibiterie thiam;Débit;3 700 FCFA
+OM0443856;22/04/2026 12:11;paiement_marchand;PAIEMENT MARCHAND Marché Mermoz 4;Débit;6 400 FCFA
+OM0448814;29/04/2026 18:00;paiement_marchand;dibiterie thiam keur-massar;Débit;4 300 FCFA
+OM0448889;29/04/2026 21:16;paiement_marchand;CB Dibiterie Thiam;Débit;5 300 FCFA
+OM0450153;01/05/2026 15:53;paiement_marchand;PAIE. MARCHAND PIZZERIA PAPE 5;Débit;2 500 FCFA
+OM0450539;02/05/2026 10:05;paiement_marchand;PAIEMENT MARCHAND Dibiterie Thiam;Débit;5 400 FCFA
+OM0451263;03/05/2026 08:36;paiement_marchand;station ngor 7 yoff;Débit;5 900 FCFA
+OM0452392;04/05/2026 14:59;achat_credit;RECH. 78*****68;Débit;1 575 FCFA
+OM0452779;05/05/2026 07:47;achat_credit;Recharge 78*****92;Débit;3 900 FCFA
+OM0454312;07/05/2026 08:08;paiement_facture;SENELEC facture 16350;Débit;14 400 FCFA
+OM0456163;09/05/2026 13:40;transfert_envoye;Transfert à Ousmane S. deuil;Débit;22 500 FCFA
+OM0456954;10/05/2026 14:25;paiement_marchand;PAIEMENT MARCHAND MARCHÉ RUFISQUE;Débit;3 900 FCFA
+OM0457095;10/05/2026 16:39;paiement_marchand;cb sané services;Débit;13 600 FCFA
+OM0461620;17/05/2026 13:03;paiement_marchand;Espace Ouakam Gued.;Débit;5 800 FCFA
+OM0463241;19/05/2026 18:09;transfert_envoye;TRANSFERT A MAREME S. BAPTEME;Débit;38 000 FCFA
+OM0463294;19/05/2026 20:21;paiement_marchand;Achat Marche Mermoz 4;Débit;10 800 FCFA
+OM0463738;20/05/2026 14:50;paiement_marchand;Pizzeria Pape 5;Débit;5 200 FCFA
+OM0463740;20/05/2026 14:52;achat_credit;PASS APPELS JOUR;Débit;2 400 FCFA
+OM0464948;22/05/2026 10:35;paiement_marchand;CB Billet bus Colobane;Débit;5 600 FCFA
+OM0465563;23/05/2026 09:25;paiement_facture;SENELEC facture 97789;Débit;29 000 FCFA
+OM0465574;23/05/2026 09:42;paiement_marchand;paiement marchand dibiterie thiam;Débit;2 500 FCFA
+OM0467853;26/05/2026 12:15;transfert_envoye;Transfert a Aminata T. poisson;Débit;6 500 FCFA
+OM0468187;26/05/2026 17:05;paiement_marchand;CB Espace Pikine;Débit;7 300 FCFA
+OM0469017;27/05/2026 18:03;transfert_envoye;TRANSFERT À IBRAHIMA G.COURSES;Débit;6 900 FCFA
+OM0469418;28/05/2026 12:40;paiement_marchand;CB Hyper aShel;Débit;1 925 FCFA
+OM0469993;29/05/2026 10:01;paiement_marchand;CB CAFE LIBERTE 8;Débit;2 400 FCFA
+OM0470031;29/05/2026 10:43;transfert_envoye;Transfert à Cheihk C. popote;Débit;15 500 FCFA
+OM0471338;30/05/2026 21:23;paiement_marchand;Achat Groupe Lo;Débit;3 500 FCFA
+OM0473204;02/06/2026 14:01;transfert_envoye;BAYE IBRAHIMA G.;Débit;10 400 FCFA
+OM0475230;05/06/2026 12:44;paiement_marchand;PAIEMENT MARCHAND Dibiterie Thiam;Débit;2 500 FCFA
+OM0476402;07/06/2026 06:25;paiement_marchand;ACHATBILLET BUS COLOBANE;Débit;3 100 FCFA
+OM0477252;08/06/2026 09:59;paiement_marchand;ESPACE PIKINE;Débit;4 800 FCFA
+OM0477926;09/06/2026 08:39;paiement_marchand;CAFE LIBERTE 8 MERMOZ;Débit;3 300 FCFA
+OM0478159;09/06/2026 13:44;transfert_envoye;Transfert à Ibrahima G. courses;Débit;4 500 FCFA
+OM0478885;10/06/2026 15:20;paiement_marchand;ACHAT STATION SHOP BAOBAB;Débit;3 300 FCFA
+OM0479893;12/06/2026 08:47;transfert_envoye;transfert à ibrahima g. natt;Débit;101 000 FCFA
+OM0480052;12/06/2026 12:20;retrait;Retrait DAB Médina;Débit;15 100 FCFA
+OM0480757;13/06/2026 12:58;paiement_facture;Achat Woyofal 136 kWh;Débit;14 900 FCFA
+OM0481584;14/06/2026 15:32;paiement_facture;Recharge Woyofal;Débit;13 000 FCFA
+OM0482497;16/06/2026 08:24;paiement_marchand;Groupe Lo Ouakam;Débit;3 300 FCFA
+OM0482918;16/06/2026 16:32;paiement_marchand;ACHAT ESPACE PIKINE;Débit;11 000 FCFA
+OM0483808;18/06/2026 10:29;achat_credit;Pass appels jour;Débit;4 100 FCFA
+OM0485381;20/06/2026 17:59;paiement_marchand;GROUPE LONGOR;Débit;5 500 FCFA
+OM0486913;23/06/2026 11:00;transfert_envoye;Transfert a Cheikh C. tabaski;Débit;14 300 FCFA
+OM0487290;23/06/2026 17:34;paiement_marchand;Pizzeia Pape 5;Débit;3 700 FCFA
+OM0487802;24/06/2026 15:30;achat_credit;Pass internet 5 Go;Débit;3 400 FCFA
+OM0489604;27/06/2026 13:06;paiement_marchand;CB Salle de sport Keur-Massar;Débit;10 700 FCFA
+OM0489856;27/06/2026 16:33;paiement_marchand;PAIEMENT MARCHAND Station Shop Baboab;Débit;5 600 FCFA
+OM0490771;29/06/2026 06:53;paiement_marchand;PAIEMENT MARCHAND Ets Sarr 3;Débit;3 500 FCFA
+OM0491896;30/06/2026 14:48;retrait;RETRAIT POINT DE VENTE;Débit;94 500 FCFA
