@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}Kalpé Finance{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="cadre">
+  <a class="marque" href="/"><img src="/static/logo.svg" alt="" width="30" height="30">Kalpé Finance</a>
+  <span class="miettes"></span>
+  {% if connecte %}<nav aria-label="Menu">
+    {% set ici = request.url.path %}
+    {% for lien, nom in [("/", "Accueil"), ("/transactions", "Opérations"), ("/prevision", "Mois prochain")] %}
+    <a href="{{ lien }}" {% if ici == lien %}aria-current="page"{% endif %}>{{ nom }}</a>{% endfor %}
+  </nav>{% endif %}
+</div></header>
+<main class="cadre">
+{% if message %}<p class="note" role="status">{{ message }}</p>{% endif %}
+{% block contenu %}{% endblock %}
+</main>
+{% if connecte %}<footer class="cadre">
+  <form method="post" action="/deconnexion"><input type="hidden" name="jeton" value="{{ jeton }}">
+    <button class="secondaire">Se déconnecter</button></form>
+</footer>{% endif %}
+</body></html>

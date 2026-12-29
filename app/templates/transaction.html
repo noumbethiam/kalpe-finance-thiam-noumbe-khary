@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenu %}
+<section class="carte"><h1>{{ t.libelle or "(sans libellé)" }}</h1>
+<p class="total">{{ "+" if t.sens == "credit" }}{{ t.montant|fcfa }}</p>
+<p class="doux">le {{ t.date.strftime("%d/%m/%Y") }}, {{ t.source }}</p>
+<p>Classé en <b>{{ NOMS[t.categorie] }}</b>
+{% if t.origine == "modele" %}automatiquement. Le site en est sûr à {{ (100 * t.confiance)|round|int }} %.
+{% else %}selon votre choix.{% endif %}</p>
+<form method="post" action="/transactions/{{ t.id }}/categorie" class="pile">
+  <input type="hidden" name="jeton" value="{{ jeton }}">
+  <label>Bonne catégorie <select name="categorie">
+  {% for code, nom, _ in categories %}<option value="{{ code }}" {% if code == t.categorie %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+  </select></label>
+  <button>Retenir ce choix</button>
+  <small>Ce choix vaut pour toutes vos opérations chez ce commerce, passées et à venir.</small>
+</form>
+<p><a href="/transactions">Retour aux opérations</a></p></section>
+{% endblock %}

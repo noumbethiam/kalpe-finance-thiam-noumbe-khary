@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}Mois prochain{% endblock %}
+{% block contenu %}
+{% if vide %}<section class="carte"><h1>Le mois prochain</h1>
+<p>Il faut au moins un relevé pour prévoir vos dépenses.</p>
+<a class="bouton" href="/import">Ajouter un relevé</a></section>
+{% else %}
+<section class="carte"><p class="mois"><b>{{ cible|mois_long|capitalize }}</b></p>
+<h1 class="total">{{ total|fcfa }}</h1>
+<p class="doux">C'est une estimation. La dépense réelle est souvent plus élevée.</p>
+{% if nb_mois < 6 %}<p class="attention"><b>Prévision fragile.</b> Elle repose sur {{ nb_mois }} mois d'historique seulement.</p>{% endif %}
+{% for code, prevu in prevision.items() %}{% if plafonds.get(code) and prevu > plafonds[code] %}
+<p class="attention"><b>Attention : {{ NOMS[code] }}.</b> Votre budget devrait être dépassé de {{ (prevu - plafonds[code])|fcfa }}.</p>{% endif %}{% endfor %}
+</section>
+<section class="carte"><h2>Prévu pour chaque catégorie</h2>
+<ul class="prevus">{% for avec_budget in [true, false] %}{% for code, prevu in prevision.items() if (code in plafonds) == avec_budget %}
+<li><span>{{ NOMS[code] }}</span><span><b {% if avec_budget and prevu > plafonds[code] %}class="trop"{% endif %}>{{ prevu|fcfa }}</b>
+{% if avec_budget %}<small>sur {{ plafonds[code]|fcfa }}</small>{% endif %}</span></li>{% endfor %}{% endfor %}</ul>
+<details id="budgets" {% if ouvrir_budgets %}open{% endif %}><summary>Modifier mes budgets</summary>
+<p class="doux">Le montant à ne pas dépasser chaque mois. Laissez vide pour ne pas en fixer.</p>
+<ul class="prevus">{% for code in prevision %}<li>
+<form method="post" action="/plafonds"><input type="hidden" name="jeton" value="{{ jeton }}">
+<input type="hidden" name="categorie" value="{{ code }}">
+<label for="b-{{ code }}">{{ NOMS[code] }} <small>{{ depenses[code]|fcfa }} dépensés en {{ dernier|mois_long }}</small></label>
+<input id="b-{{ code }}" name="montant" inputmode="numeric" value="{{ plafonds.get(code) or '' }}" placeholder="aucun">
+<button class="secondaire">Fixer</button></form></li>{% endfor %}</ul></details>
+<details><summary>Comment ce calcul est fait</summary>
+<p>Pour chaque catégorie, nous prenons la médiane de vos mois passés, corrigée de la saison. Une dépense
+exceptionnelle ne gonfle donc pas le mois suivant, mais elle n'est pas annoncée non plus.</p>
+<ul><li>Le total est plutôt un minimum : lors de nos essais, il était le plus souvent 20 à 30 % sous la dépense réelle, car les dépenses rares (santé, études) comptent souvent pour 0 F.</li>
+<li>Une catégorie utilisée moins d'un mois sur deux peut afficher 0 F.</li>
+<li>Les fêtes suivent le calendrier lunaire : un mois de Tabaski peut dépasser nettement la prévision.</li>
+<li>Sur les données de test internes, l'écart moyen atteint environ la moitié du montant réel d'une catégorie.
+Fiez-vous à l'ordre de grandeur.</li></ul></details>
+</section>
+{% endif %}
+{% endblock %}

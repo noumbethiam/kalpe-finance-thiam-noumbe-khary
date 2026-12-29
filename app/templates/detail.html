@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titre %}Détail des dépenses{% endblock %}
+{% block contenu %}
+<section class="carte"><h1>Détail de vos dépenses</h1>
+<form class="filtres" method="get">
+  {% for nom, choisi in [("du", debut), ("au", fin)] %}
+  <label>{{ "Du mois" if nom == "du" else "au mois" }} <select name="{{ nom }}">
+  {% for m in mois %}<option value="{{ m }}" {% if m == choisi %}selected{% endif %}>{{ m|mois }}</option>{% endfor %}
+  </select></label>{% endfor %}
+  <button>Filtrer</button>
+</form>
+<p class="total">{{ total|fcfa }}</p>
+<p class="doux">dépensés sur la période, hors épargne et retraits</p></section>
+<section class="carte"><h2>Par catégorie</h2>
+  {% set haut = par_categorie.max() %}
+  <ul class="barres">{% for code, montant in par_categorie.items() %}
+    <li><a href="/transactions?categorie={{ code }}">{{ NOMS[code] }}</a>
+      <span class="piste"><i style="width:{{ (100 * montant / haut)|round(1) }}%"></i></span>
+      <span class="valeur">{{ montant|fcfa }}</span></li>{% endfor %}</ul>
+</section>
+<section class="carte"><h2>Par mois</h2>
+  {% set haut = par_mois.max() or 1 %}
+  <ul class="barres">{% for m, montant in par_mois.items() %}
+    <li><span>{{ m|mois }}</span>
+      <span class="piste"><i style="width:{{ (100 * montant / haut)|round(1) }}%"></i></span>
+      <span class="valeur">{{ montant|fcfa }}</span></li>{% endfor %}</ul>
+</section>
+<section class="carte"><h2>Par mois et par catégorie</h2>
+<div class="defile" tabindex="0" role="region" aria-label="Tableau par mois et par catégorie"><table><thead><tr><th>Catégorie</th>
+{% for m in detail.columns %}<th class="n">{{ m|mois }}</th>{% endfor %}</tr></thead><tbody>
+{% for code, ligne in detail.iterrows() %}<tr><th>{{ NOMS[code] }}</th>
+{% for v in ligne %}<td class="n">{{ v|fcfa if v else "–" }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

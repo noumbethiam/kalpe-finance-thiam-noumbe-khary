@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titre %}Vos opérations{% endblock %}
+{% block contenu %}
+<section class="carte"><h1>Vos opérations</h1>
+<p class="doux">Une catégorie est fausse ? Changez-la, nous retiendrons votre choix.</p>
+<form class="filtres recherche" method="get">
+  <label>Chercher un commerce <input type="search" name="q" value="{{ q }}"></label>
+  <label>Catégorie <select name="categorie"><option value="">Toutes</option>
+  {% for code, nom, _ in categories %}<option value="{{ code }}" {% if code == categorie %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+  </select></label><button>Chercher</button>
+</form>
+<p class="doux">{{ nombre }} opérations</p>
+<ul class="operations">
+{% for t in lignes %}<li>
+  <div><a href="/transactions/{{ t.id }}">{{ t.libelle or "(sans libellé)" }}</a>
+    <small>{{ t.date.strftime("%d/%m/%Y") }}, {{ t.source }},
+    {% if t.origine == "modele" %}sûr à {{ (100 * t.confiance)|round|int }}&nbsp;%{% else %}votre choix{% endif %}</small></div>
+  <form method="post" action="/transactions/{{ t.id }}/categorie">
+    <input type="hidden" name="jeton" value="{{ jeton }}"><input type="hidden" name="p" value="{{ p }}">
+    <input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="filtre" value="{{ categorie }}">
+    <select name="categorie" aria-label="Catégorie de {{ t.libelle }}" onchange="this.form.submit()" autocomplete="off">
+    {% for code, nom, _ in categories %}<option value="{{ code }}" {% if code == t.categorie %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+    </select><noscript><button>Retenir</button></noscript></form>
+  <b class="valeur">{{ "+" if t.sens == "credit" }}{{ t.montant|fcfa }}</b></li>{% endfor %}
+</ul>
+{% if pages > 1 %}<nav class="pages" aria-label="Pages">{% if p > 1 %}<a href="?{{ {'p': p - 1, 'categorie': categorie, 'q': q}|urlencode }}">Précédente</a>{% endif %}
+<span>Page {{ p }} sur {{ pages }}</span>
+{% if p < pages %}<a href="?{{ {'p': p + 1, 'categorie': categorie, 'q': q}|urlencode }}">Suivante</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}
