@@ -1,0 +1,10 @@
+anomalie,lignes,part_pct,traitement,justification
+Lignes en double (toutes colonnes identiques),4193,0.99,exclure,Même transaction_id : une dépense serait comptée deux fois
+"Source écrite autrement (« WAVE », « OM », « banque », « especes »)",16772,3.96,corriger,"Quatre sources réelles, huit graphies"
+Date au format JJ/MM/AAAA HH:MM,12579,2.97,corriger,Lue jour en premier ; l'ordre des transaction_id confirme cette lecture
+Montant négatif,1677,0.4,corriger,La colonne sens porte déjà le signe : on garde la valeur absolue
+Libellé vide,2096,0.49,conserver,Montant et type restent utiles ; le modèle doit savoir traiter ce cas
+"Catégorie manquante, déduite du type d'opération",2504,0.59,corriger,"Un achat de crédit est toujours TELECOM, un retrait toujours RETRAIT, etc."
+"Catégorie manquante, non déductible",5882,1.39,exclure de l'entraînement ; prédire pour la prévision,"Apprendre sur une étiquette absente est impossible, mais la dépense existe"
+Étiquette contredisant le type d'opération,1725,0.41,corriger,Exemple : « Pass internet » classé SANTE
+Montant aberrant (> 20 fois la médiane habituelle),452,0.11,conserver pour le texte ; ramener à la médiane pour la prévision,Rapport médian de 88 à la dépense habituelle : erreur de saisie probable
