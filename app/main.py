@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -179,7 +179,7 @@ def accueil(requete: Request, mois: str = "",
     return page(requete, "accueil.html", vide=False, choisi=choisi, dernier=dernier,
                 precedent=choisi - 1 if choisi > premier else None,
                 suivant=choisi + 1 if choisi < dernier else None,
-                total=int(depenses[choisi].sum()),
+                total=int(depenses[choisi].sum()), derniers_mois=depenses.sum().tail(6),
                 budgets=services.etat_budgets(depenses[choisi], plafonds),
                 risques=[a for a in services.alertes(depenses, plafonds, prevision)
                          if a["niveau"] == "risque"])
@@ -273,7 +273,8 @@ def liste(requete: Request, p: int = 1, categorie: str = "", q: str = "",
     if categorie in NOMS:
         conditions.append(Transaction.categorie == categorie)
     if q.strip():
-        conditions.append(Transaction.libelle.icontains(q.strip(), autoescape=True))
+        conditions.append(or_(Transaction.libelle.icontains(q.strip(), autoescape=True),
+                              Transaction.cle.in_(services.cles_proches(bdd, utilisateur.id, q))))
     nombre = bdd.scalar(select(func.count()).select_from(Transaction).where(*conditions))
     pages = max(1, -(-nombre // PAR_PAGE))
     p = min(max(1, p), pages)
@@ -281,7 +282,8 @@ def liste(requete: Request, p: int = 1, categorie: str = "", q: str = "",
                          .order_by(Transaction.date.desc(), Transaction.id.desc())
                          .limit(PAR_PAGE).offset((p - 1) * PAR_PAGE)).all()
     return page(requete, "transactions.html", lignes=lignes, nombre=nombre, p=p, pages=pages,
-                categorie=categorie, q=q, categories=CATEGORIES)
+                categorie=categorie, q=q, categories=CATEGORIES,
+                commerces=services.commerces_frequents(bdd, utilisateur.id))
 
 
 @app.get("/transactions/{identifiant}")

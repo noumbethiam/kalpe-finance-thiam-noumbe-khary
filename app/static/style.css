@@ -1,16 +1,17 @@
 /* Palette « pistache ». Règle : jamais de texte vert, jaune ou beige sur fond blanc (illisible).
    Le bordeaux signale un budget dépassé, et l'état est toujours écrit en mots. */
 @font-face { font-family:"Instrument Sans"; src:url(instrument-sans.woff2) format("woff2"); font-weight:400 700; font-display:swap }
-:root { --creme:#fdf5e6; --bordeaux:#873f4b; --vert:#96aa17; --jaune:#f7d89f; --brun:#895d50;
-  --encre:#38221c; --doux:#7a5146; --trait:#f1e6d6; --piste:#f3eadb; color-scheme:light }
+:root { --clair:#f1f0ea; --pistache:#e3ebc0; --bordeaux:#873f4b; --vert:#96aa17; --jaune:#f8e6b0; --brun:#9a8a84;
+  --encre:#2b211f; --doux:#675a57; --trait:#e4e2d9; --piste:#ebeae3; color-scheme:light }
 * { box-sizing:border-box }
-body { margin:0; background:var(--creme) url(motif.svg) 0 0/340px; color:var(--encre); font:15px/1.4 "Instrument Sans",system-ui,sans-serif }
-.cadre { max-width:640px; margin:0 auto; padding:0 16px }
+body { margin:0; background:#faf9f5; color:var(--encre); font:15px/1.4 "Instrument Sans",system-ui,sans-serif }
+.cadre { max-width:1000px; margin:0 auto; padding:0 16px }
 a { color:var(--bordeaux) }
 :focus-visible { outline:3px solid var(--encre); outline-offset:2px }
 
 /* Bandeau et menu */
-header { background:var(--bordeaux); border-bottom:4px solid var(--vert) }
+html { scroll-padding-top:110px }
+header { position:sticky; top:0; z-index:2; background:var(--bordeaux); border-bottom:4px solid var(--vert) }
 header .cadre { max-width:none; padding-left:28px; padding-right:28px; display:flex; flex-wrap:wrap; align-items:center; gap:2px 26px; padding-top:4px; padding-bottom:4px }
 .marque { display:flex; align-items:center; gap:9px; color:#fff; font-size:22px; font-weight:700; text-decoration:none }
 /* Miettes de pistache : elles remplissent le vide entre le titre et le menu, jamais derrière un mot. */
@@ -18,17 +19,25 @@ header .cadre { max-width:none; padding-left:28px; padding-right:28px; display:f
 .marque img { width:42px; height:42px }
 header nav { display:flex; flex-wrap:wrap; gap:0 26px }
 header nav a { color:#fbeedb; text-decoration:none; padding:10px 0 }
-header nav a[aria-current] { color:var(--jaune); font-weight:700; text-decoration:underline; text-underline-offset:5px }
-header :focus-visible { outline-color:var(--jaune) }
+.sortie button { min-height:0; padding:10px 0; border:0; background:none; color:#fbeedb; font-weight:400 } .sortie button:hover { background:none; text-decoration:underline }
+header nav a[aria-current] { color:#f7d89f; font-weight:700; text-decoration:underline; text-underline-offset:5px }
+header :focus-visible { outline-color:#f7d89f }
 
-/* Cartes et textes */
-main.cadre { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; padding-top:16px; padding-bottom:8px }
-footer.cadre { padding-top:8px; padding-bottom:32px }
-.carte { background:#fff; border-radius:14px; padding:16px 22px }
+/* Bande de titre : seul endroit décoré. Le halo efface les motifs derrière le texte. */
+.bande { overflow:hidden; background:var(--pistache) url(motif.svg) 0 0/210px }
+.bande .cadre { position:relative; display:flex; align-items:center; gap:16px; padding-top:14px; padding-bottom:14px }
+.bande .cadre > div { background:var(--pistache); box-shadow:0 0 18px 26px var(--pistache) } .bande img { position:relative; z-index:1 }
+.bande h1 { font-size:26px; margin:0 } .bande p { margin:4px 0 0; font-size:16px }
+
+/* Page sans boîtes : un simple trait sépare les parties */
+main.cadre { display:grid; grid-template-columns:minmax(0,1fr); padding-top:12px; padding-bottom:32px }
+.carte { padding:12px 0 } .carte + .carte { border-top:1px solid var(--trait) }
+.deux { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:0 56px } .deux > .carte + .carte { border-top:0 } .deux + .carte { border-top:1px solid var(--trait) }
+.retour { display:inline-block; padding:0 0 4px; font-weight:600; text-decoration:none } .retour:hover { text-decoration:underline }
 .carte > :first-child { margin-top:0 } .carte > :last-child { margin-bottom:0 }
-.etroit { width:100%; max-width:440px; justify-self:center }
+.etroit { width:100%; max-width:440px } .titre { font-size:20px; margin-bottom:12px }
 h1 { font-size:24px; line-height:1.1; letter-spacing:-.02em; margin:0 0 8px; overflow-wrap:anywhere }
-h2 { font-size:16px; margin:0 0 4px; overflow-wrap:anywhere }
+h2 { font-size:16px; margin:0 0 4px; overflow-wrap:anywhere } h2 small { font-weight:400; margin-left:6px }
 .total { font-size:34px; line-height:1.05; letter-spacing:-.025em; font-weight:700; margin:2px 0 }
 .doux,small { color:var(--doux) } .doux { margin-top:0 } small { font-size:13px }
 .note,.attention,.erreur { margin:0; padding:9px 14px; border-radius:10px; background:var(--jaune) }
@@ -38,10 +47,10 @@ h2 { font-size:16px; margin:0 0 4px; overflow-wrap:anywhere }
 input,select,button,.bouton { font:inherit; color:inherit; min-height:40px; padding:7px 12px; border:1px solid var(--brun); border-radius:10px; background:#fff; max-width:100% }
 button,.bouton { display:inline-flex; align-items:center; justify-content:center; padding:7px 18px; border-color:transparent; background:var(--vert); color:#2b1a15; font-weight:600; text-decoration:none; cursor:pointer }
 button:hover,.bouton:hover { background:#a5ba22 }
-.secondaire { background:#fff; color:var(--bordeaux); border-color:var(--bordeaux) } .secondaire:hover { background:var(--creme) }
-.actions { display:flex; flex-wrap:wrap; gap:12px }
+.secondaire { background:#fff; color:var(--bordeaux); border-color:var(--bordeaux) } .secondaire:hover { background:var(--clair) }
+.actions { display:flex; flex-wrap:wrap; gap:12px; padding:8px 0 }
 label { font-weight:600 }
-.pile { display:grid; gap:12px; margin:12px 0 } .pile label { display:grid; gap:6px } .pile input,.pile select { width:100%; font-weight:400 }
+.pile { display:grid; gap:12px; margin:12px 0; max-width:440px } .pile label { display:grid; gap:6px } .pile input,.pile select { width:100%; font-weight:400 }
 .pile button { justify-self:start }
 .filtres { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:12px 0 } .filtres label { display:grid; gap:6px }
 .filtres input,.filtres select { font-weight:400 } .recherche label { flex:1 1 180px } .recherche input,.recherche select { width:100% }
@@ -49,19 +58,27 @@ label { font-weight:600 }
 /* Accueil */
 .choix-mois { display:flex; align-items:center; gap:4px; min-height:32px }
 .choix-mois a { display:grid; place-items:center; width:36px; height:32px; border-radius:8px; font-size:24px; line-height:1; text-decoration:none }
-.choix-mois a:first-child { margin-left:-14px } .choix-mois a:hover { background:var(--creme) } .mois { margin:0 }
+.choix-mois a:first-child { margin-left:-14px } .choix-mois a:hover { background:var(--clair) } .mois { margin:0 }
 .budgets,.barres,.operations,.prevus { list-style:none; margin:0; padding:0 }
-.budgets li { display:grid; grid-template-columns:1fr auto; gap:5px 16px; padding:6px 0 }
+.budgets li { display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:7px 0 } .budgets .etat { grid-column:1/-1 }
 .etat { color:var(--doux) } .depasse .etat { color:var(--bordeaux); font-weight:700 }
 .piste { height:8px; border-radius:4px; background:var(--piste); overflow:hidden } .budgets .piste { grid-column:1/-1 }
 .piste i { display:block; height:100%; border-radius:5px; background:var(--vert) } .depasse .piste i { background:var(--bordeaux) }
 
+/* Graphique des derniers mois : le mois affiché est plus foncé */
+.colonnes { list-style:none; margin:0; padding:0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; align-items:end }
+.colonnes a { display:grid; gap:2px; text-align:center; text-decoration:none; color:var(--doux); font-size:13px; font-variant-numeric:tabular-nums }
+.colonnes i { display:block; border-radius:5px 5px 0 0; background:#c6d289 } .colonnes a:hover i { background:#aebd55 }
+.colonnes a[aria-current] { color:var(--encre); font-weight:700 } .colonnes a[aria-current] i { background:#7d8f10 }
+.colonnes .nom { border-top:1px solid #cfcdc2; padding-top:2px }
+.actions + .carte { border-top:1px solid var(--trait); padding:8px 0 0 }
+
 /* Listes, graphiques, tableaux */
 .valeur,.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
-.barres li { display:grid; grid-template-columns:minmax(80px,170px) 1fr minmax(84px,auto); gap:14px; align-items:center; padding:5px 0 }
-.operations li { display:grid; grid-template-columns:minmax(0,1fr) 200px 84px; gap:6px 16px; align-items:center; padding:8px 0; border-top:1px solid var(--trait) }
+.barres li { display:grid; grid-template-columns:minmax(80px,165px) 1fr minmax(76px,auto); gap:14px; align-items:center; padding:5px 0 }
+.operations li { display:grid; grid-template-columns:minmax(0,1fr) 240px 110px; gap:6px 20px; align-items:center; padding:8px 0; border-top:1px solid var(--trait) }
 .operations li > div { overflow-wrap:anywhere } .operations a { color:inherit; font-weight:500; text-decoration:none } .operations a:hover { text-decoration:underline }
-.operations small { display:block } .operations select { width:100%; min-height:36px; font-size:14px; padding:4px 8px; border-color:#b98f6a }
+.operations small { display:block } .operations select { width:100%; min-height:36px; font-size:14px; padding:4px 8px; border-color:#b9aca6 }
 .prevus li { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px solid var(--trait) } .prevus li > span:last-child { text-align:right }
 .trop { color:var(--bordeaux) }
 .prevus form { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; width:100% } .prevus label { flex:1 1 200px; font-weight:500 }
@@ -71,12 +88,15 @@ details { margin-top:8px } summary { color:var(--bordeaux); font-weight:600; tex
 th,td { text-align:left; padding:7px 12px 7px 0; border-bottom:1px solid var(--trait) } th.n { text-align:right } tbody th { font-weight:500 } thead th { color:var(--doux); font-weight:600 }
 .pages { display:flex; gap:18px; margin-top:18px }
 
+@media (max-width:760px) {
+  .deux { grid-template-columns:minmax(0,1fr) } .deux > .carte + .carte,.deux > div + .carte { border-top:1px solid var(--trait) }
+}
 @media (max-width:560px) {
   input,select { font-size:16px }   /* en dessous, l'iPhone zoome tout seul */
   .operations select { min-height:44px; font-size:16px }
   header .cadre { padding-left:16px; padding-right:16px }
-  .miettes { display:none }
-  .carte { padding:16px } header nav { width:100%; justify-content:space-between; gap:0 14px }
+  .miettes { display:none } .colonnes { gap:5px } .colonnes a { font-size:11px }
+  .sortie { margin-left:auto } header nav { order:1; width:100%; justify-content:space-between; gap:0 14px }
   .barres li { grid-template-columns:1fr auto; gap:6px 14px } .barres .piste { grid-column:1/-1; grid-row:2 }
   .operations li { grid-template-columns:minmax(0,1fr) auto } .operations form { grid-column:1/-1; grid-row:2 }
 }

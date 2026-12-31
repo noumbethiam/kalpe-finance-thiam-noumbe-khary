@@ -14,14 +14,13 @@
     {% set ici = request.url.path %}
     {% for lien, nom in [("/", "Accueil"), ("/transactions", "Opérations"), ("/prevision", "Mois prochain")] %}
     <a href="{{ lien }}" {% if ici == lien %}aria-current="page"{% endif %}>{{ nom }}</a>{% endfor %}
-  </nav>{% endif %}
+  </nav>
+  <form class="sortie" method="post" action="/deconnexion"><input type="hidden" name="jeton" value="{{ jeton }}">
+    <button>Se déconnecter</button></form>{% endif %}
 </div></header>
+<div class="bande"><div class="cadre">{% block bande %}{% endblock %}</div></div>
 <main class="cadre">
 {% if message %}<p class="note" role="status">{{ message }}</p>{% endif %}
 {% block contenu %}{% endblock %}
 </main>
-{% if connecte %}<footer class="cadre">
-  <form method="post" action="/deconnexion"><input type="hidden" name="jeton" value="{{ jeton }}">
-    <button class="secondaire">Se déconnecter</button></form>
-</footer>{% endif %}
 </body></html>

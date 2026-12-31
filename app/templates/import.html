@@ -1,7 +1,7 @@
 {% extends "base.html" %}
+{% block bande %}<div><a class="retour" href="/">← Retour à l'accueil</a><h1>Ajouter un relevé</h1><p>Donnez vos fichiers au site : il classe vos dépenses.</p></div>{% endblock %}
 {% block contenu %}
-<section class="carte"><h1>Ajouter un relevé</h1>
-<p class="doux">Fichiers CSV Wave, Orange Money ou banque. Le format est reconnu automatiquement et les opérations déjà
+<section class="carte"><p class="doux">Fichiers CSV Wave, Orange Money ou banque. Le format est reconnu automatiquement et les opérations déjà
 importées sont ignorées.</p>
 <form method="post" enctype="multipart/form-data" class="pile">
   <input type="hidden" name="jeton" value="{{ jeton }}">
@@ -12,9 +12,9 @@ importées sont ignorées.</p>
 {% if b.erreur %}<p class="erreur">{{ b.erreur }}</p>
 {% else %}<p><b>{{ b.ajoutees }}</b> ajoutées · <b>{{ b.doublons }}</b> doublons ignorés ·
 <b>{{ b.rejets|length }}</b> rejetées, sur {{ b.lues }} lignes.</p>
+{% if b.doublons and b.doublons == b.lues %}<p>Ce relevé était déjà dans votre compte, rien n'a changé.</p>{% endif %}
 {% if b.rejets %}<div class="defile"><table><thead><tr><th class="n">Ligne</th><th>Motif</th><th>Contenu</th></tr></thead><tbody>
 {% for r in b.rejets %}<tr><td class="n">{{ r.ligne }}</td><td>{{ r.motif }}</td><td>{{ r.contenu }}</td></tr>{% endfor %}
 </tbody></table></div>{% endif %}{% endif %}</section>{% endfor %}
-{% if bilans %}<div class="actions"><a class="bouton" href="/">Voir mes dépenses</a>
-<a class="bouton secondaire" href="/transactions">Vérifier les catégories</a></div>{% endif %}
+{% if bilans %}<div class="actions"><a class="bouton" href="/transactions">Voir mes opérations</a></div>{% endif %}
 {% endblock %}

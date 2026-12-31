@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block titre %}Mois prochain{% endblock %}
+{% block bande %}<div><a class="retour" href="/">← Retour à l'accueil</a><h1>Le mois prochain</h1><p>Ce que vous risquez de dépenser, et vos budgets.</p></div>{% endblock %}
 {% block contenu %}
-{% if vide %}<section class="carte"><h1>Le mois prochain</h1>
-<p>Il faut au moins un relevé pour prévoir vos dépenses.</p>
+{% if vide %}<section class="carte"><p>Il faut au moins un relevé pour prévoir vos dépenses.</p>
 <a class="bouton" href="/import">Ajouter un relevé</a></section>
 {% else %}
-<section class="carte"><p class="mois"><b>{{ cible|mois_long|capitalize }}</b></p>
-<h1 class="total">{{ total|fcfa }}</h1>
+<div class="deux"><section class="carte"><p class="mois"><b>{{ cible|mois_long|capitalize }}</b></p>
+<p class="total">{{ total|fcfa }}</p>
 <p class="doux">C'est une estimation. La dépense réelle est souvent plus élevée.</p>
 {% if nb_mois < 6 %}<p class="attention"><b>Prévision fragile.</b> Elle repose sur {{ nb_mois }} mois d'historique seulement.</p>{% endif %}
 {% for code, prevu in prevision.items() %}{% if plafonds.get(code) and prevu > plafonds[code] %}
@@ -32,6 +32,6 @@ exceptionnelle ne gonfle donc pas le mois suivant, mais elle n'est pas annoncée
 <li>Les fêtes suivent le calendrier lunaire : un mois de Tabaski peut dépasser nettement la prévision.</li>
 <li>Sur les données de test internes, l'écart moyen atteint environ la moitié du montant réel d'une catégorie.
 Fiez-vous à l'ordre de grandeur.</li></ul></details>
-</section>
+</section></div>
 {% endif %}
 {% endblock %}

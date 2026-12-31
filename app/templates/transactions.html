@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block titre %}Vos opérations{% endblock %}
+{% block bande %}<div><a class="retour" href="/">← Retour à l'accueil</a><h1>Vos opérations</h1><p>Une catégorie est fausse ? Changez-la, nous retiendrons votre choix.</p></div>{% endblock %}
 {% block contenu %}
-<section class="carte"><h1>Vos opérations</h1>
-<p class="doux">Une catégorie est fausse ? Changez-la, nous retiendrons votre choix.</p>
-<form class="filtres recherche" method="get">
-  <label>Chercher un commerce <input type="search" name="q" value="{{ q }}"></label>
+<section class="carte"><form class="filtres recherche" method="get">
+  <label>Rechercher un commerce <input type="search" name="q" value="{{ q }}" list="commerces" placeholder="ex. : marché, station, taxi" autocomplete="off"></label>
+  <datalist id="commerces">{% for nom in commerces %}<option value="{{ nom }}">{% endfor %}</datalist>
   <label>Catégorie <select name="categorie"><option value="">Toutes</option>
   {% for code, nom, _ in categories %}<option value="{{ code }}" {% if code == categorie %}selected{% endif %}>{{ nom }}</option>{% endfor %}
-  </select></label><button>Chercher</button>
+  </select></label><button>Rechercher</button>
 </form>
-<p class="doux">{{ nombre }} opérations</p>
+<p class="doux">{{ nombre }} opérations{% if q or categorie %} trouvées. <a href="/transactions">Tout afficher</a>{% endif %}</p>
 <ul class="operations">
 {% for t in lignes %}<li>
   <div><a href="/transactions/{{ t.id }}">{{ t.libelle or "(sans libellé)" }}</a>

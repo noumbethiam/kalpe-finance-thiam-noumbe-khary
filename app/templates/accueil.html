@@ -1,32 +1,43 @@
 {% extends "base.html" %}
+{% block bande %}<img src="/static/logo.svg" alt="" width="60" height="60">
+<div><h1>{{ "Bienvenue !" if vide else "Bonjour !" }}</h1><p>Gardez un œil sur votre kalpé.</p></div>{% endblock %}
 {% block contenu %}
 {% if vide %}
-<section class="carte"><h1>Bienvenue</h1>
-<p>Ajoutez un relevé Wave, Orange Money ou bancaire : vos dépenses seront classées toutes seules.</p>
+<section class="carte"><p>Ajoutez un relevé Wave, Orange Money ou bancaire : vos dépenses seront classées toutes seules.</p>
 <a class="bouton" href="/import">Ajouter un relevé</a></section>
 {% else %}
+<div class="deux"><div>
 <section class="carte">
   <div class="choix-mois">
     {% if precedent %}<a href="/?mois={{ precedent }}" aria-label="Voir {{ precedent|mois_long }}">‹</a>{% endif %}
     <b>{{ choisi|mois_long|capitalize }}</b>
     {% if suivant %}<a href="/?mois={{ suivant }}" aria-label="Voir {{ suivant|mois_long }}">›</a>{% endif %}
   </div>
-  <h1 class="total">{{ total|fcfa }}</h1>
-  <p class="doux">dépensés ce mois-ci, hors épargne et retraits</p>
+  <p class="total">{{ total|fcfa }}</p>
+  <p class="doux">dépensés ce mois-ci</p>
   {% if risques and choisi == dernier %}<p class="attention"><b>Attention au mois prochain.</b>
   {{ "Un budget risque" if risques|length == 1 else "Des budgets risquent" }} d'être dépassé{{ "s" if risques|length > 1 }} :
   {% for a in risques %}{{ NOMS[a.categorie] }}{{ ", " if not loop.last else "." }}{% endfor %}
   <a href="/prevision">Voir pourquoi</a></p>{% endif %}
 </section>
-<section class="carte"><h2>Vos budgets</h2>
+<div class="actions"><a class="bouton" href="/import">Ajouter un relevé</a>
+<a class="bouton secondaire" href="/detail">Voir le détail</a></div>
+{% if derniers_mois|length > 1 %}{% set haut = derniers_mois.max() or 1 %}
+<section class="carte"><h2>Vos {{ derniers_mois|length }} derniers mois</h2>
+<ul class="colonnes">{% for m, montant in derniers_mois.items() %}
+  <li><a href="/?mois={{ m }}" {% if m == choisi %}aria-current="true"{% endif %} title="Voir {{ m|mois_long }}">
+    <span>{{ (montant|fcfa)[:-2] }}</span><i style="height:{{ (58 * montant / haut)|round|int }}px"></i>
+    <span class="nom">{{ (m|mois)[:-5] }}</span></a></li>{% endfor %}</ul></section>{% endif %}
+</div>
+<section class="carte"><h2>Vos budgets{% if budgets %} <small>{{ budgets|selectattr("ecart", "le", 0)|list|length }} sur {{ budgets|length }} respectés</small>{% endif %}</h2>
   {% if budgets %}<ul class="budgets">{% for b in budgets %}
   <li {% if b.ecart > 0 %}class="depasse"{% endif %}><span>{{ NOMS[b.categorie] }}</span>
-    <span class="etat">{% if b.ecart > 0 %}{{ b.ecart|fcfa }} de trop{% else %}reste {{ (-b.ecart)|fcfa }}{% endif %}</span>
-    <span class="piste"><i style="width:{{ b.part }}%"></i></span></li>{% endfor %}</ul>
+    <span><b>{{ b.depense|fcfa }}</b> sur {{ b.plafond|fcfa }}</span>
+    <span class="piste"><i style="width:{{ b.part }}%"></i></span>
+    <small class="etat">{% if b.ecart > 0 %}dépassé de {{ b.ecart|fcfa }}{% else %}reste {{ (-b.ecart)|fcfa }}{% endif %}</small></li>{% endfor %}</ul>
   {% else %}<p>Fixez un montant à ne pas dépasser, et nous vous préviendrons.</p>
   <p><a href="/prevision?budgets=1#budgets">Fixer mes budgets</a></p>{% endif %}
 </section>
-<div class="actions"><a class="bouton" href="/import">Ajouter un relevé</a>
-<a class="bouton secondaire" href="/detail">Voir le détail</a></div>
+</div>
 {% endif %}
 {% endblock %}
