@@ -1,0 +1,41 @@
+transaction_id,type_operation,libelle,montant,categorie,predite,confiance
+T0462192,paiement_marchand,ACHAT ETS DIUOF 8,49000.0,LOISIR,ALIM,0.401
+T0121646,paiement_marchand,PAIEMENT MARCHAND STATION SHOP BAOAB,3700.0,RESTO,TRANSP,0.563
+T0323941,transfert_envoye,transfert à cheikh m. course moto,1100.0,EDUC,TRANSP,0.978
+T0348653,paiement_marchand,PAIEMENT MARKETPLACE JAAY,8100.0,EDUC,LOISIR,0.489
+T0094881,paiement_marchand,CB Sy iDstribution,1700.0,RESTO,ALIM,0.436
+T0206737,paiement_marchand,c bmarche yoff 7,14300.0,FAMILLE,ALIM,0.958
+T0332551,transfert_envoye,Envoi 76*****68,1000.0,TRANSP,FAMILLE,0.3
+T0107589,paiement_marchand,BILET BUS ALMADIES 3 YOFF,2600.0,FACTURE,TRANSP,0.951
+T0393365,paiement_marchand,PAIEMENT MARC. Grande Surface Teranga,2600.0,LOISIR,ALIM,0.78
+T0109276,paiement_marchand,ACHAT MARKETPLACE JAAY,18900.0,LOISIR,HABILL,0.636
+T0036950,paiement_marchand,touér distribution,5900.0,TRANSP,ALIM,0.534
+T0428033,paiement_marchand,PAIEMENT STATION SHOP BAOBAB,5100.0,ALIM,TRANSP,0.451
+T0358059,transfert_envoye,Transfert a Modou M.,9700.0,FAMILLE,ALIM,0.207
+T0250260,paiement_marchand,STATION SHOP BAOBAB PIKINE,2700.0,RESTO,TRANSP,0.593
+T0424210,paiement_marchand,Achat Cosmétiques Abdou 6,6300.0,SANTE,HABILL,0.991
+T0045814,virement_emis,,12900.0,EPARGNE,ALIM,0.307
+T0106575,transfert_envoye,ENVOI 77*****40,9600.0,ALIM,FAMILLE,0.339
+T0125100,transfert_envoye,Envoi 70*****81,1000.0,ALIM,TRANSP,0.518
+T0361171,transfert_envoye,Transfert à Aminata T.,6100.0,ALIM,FAMILLE,0.406
+T0452670,paiement_marchand,Gomis Distirbution Colobane,2000.0,LOISIR,ALIM,0.533
+T0126896,transfert_envoye,Transfert à Astou D.,147500.0,LOGEM,FAMILLE,0.401
+T0127168,transfert_envoye,Transfert a Modou S. location chambre,66500.0,SANTE,LOGEM,0.969
+T0227296,paiement_marchand,PAIEMENT STATION SHOP BAOBAB,3700.0,RESTO,TRANSP,0.641
+T0117713,paiement_marchand,Station Shop Baobab,6700.0,TRANSP,RESTO,0.611
+T0327183,transfert_envoye,TRANSFERT À CHEIKH M.,6300.0,TRANSP,FAMILLE,0.568
+T0259439,transfert_envoye,Envoi 70*****48,45000.0,ALIM,LOGEM,0.358
+T0086797,paiement_marchand,,19400.0,RESTO,ALIM,0.347
+T0284237,transfert_envoye,Envoi 76*****14,88000.0,FAMILLE,LOGEM,0.486
+T0381874,transfert_envoye,transfert à bineta d.,27000.0,FAMILLE,LOGEM,0.491
+T0166578,paiement_marchand,Achat Station Shop Baobab,7300.0,RESTO,TRANSP,0.564
+T0430545,paiement_marchand,Paiement Station Shop Baobab,6700.0,RESTO,TRANSP,0.472
+T0351210,paiement_marchand,GARAGE PLATEAU PIKINE,1325.0,RESTO,TRANSP,0.978
+T0107428,transfert_envoye,Transfert a Mariama D.,80000.0,LOGEM,FAMILLE,0.396
+T0303073,transfert_envoye,Transfert a Aissatou C.,48000.0,FAMILLE,LOGEM,0.354
+T0436467,transfert_envoye,ENVOI 78*****74,9900.0,HABILL,FAMILLE,0.445
+T0186968,transfert_envoye,Envoi 78*****52,13400.0,EPARGNE,FAMILLE,0.263
+T0216052,paiement_marchand,SERIGNE BUSINSES,12300.0,TRANSP,HABILL,0.419
+T0376282,paiement_marchand,station shop baobab,1775.0,RESTO,TRANSP,0.592
+T0321639,transfert_envoye,ENVOI 76*****70,6200.0,ALIM,TRANSP,0.468
+T0096326,transfert_envoye,TRANSFERT A ASTOU L.,6200.0,ALIM,TRANSP,0.302
