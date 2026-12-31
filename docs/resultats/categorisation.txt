@@ -1,0 +1,26 @@
+Baseline par règles : F1 macro = 0.8601
+Modèle : F1 macro = 0.9462
+Modèle sans le type d'opération (cas Wave et banque) : F1 macro = 0.9454
+Plis : [0.9462, 0.9473, 0.9475, 0.9444, 0.9459] ; écart-type 0.0011
+
+              precision    recall  f1-score   support
+
+        ALIM      0.951     0.964     0.958     80597
+        EDUC      0.966     0.825     0.890      4719
+     EPARGNE      0.939     0.895     0.916     10702
+     FACTURE      1.000     0.986     0.993     25741
+     FAMILLE      0.850     0.938     0.892     29523
+       FRAIS      1.000     0.959     0.979      8990
+      HABILL      0.958     0.876     0.915     14176
+       LOGEM      0.930     0.881     0.905      7575
+      LOISIR      0.957     0.920     0.938     16627
+       RESTO      0.947     0.907     0.927     47943
+     RETRAIT      1.000     1.000     1.000     16340
+      REVENU      1.000     1.000     1.000     23682
+       SANTE      0.982     0.925     0.953      8535
+     TELECOM      0.996     0.993     0.994     50752
+      TRANSP      0.916     0.952     0.934     67518
+
+    accuracy                          0.951    413420
+   macro avg      0.959     0.935     0.946    413420
+weighted avg      0.953     0.951     0.952    413420
