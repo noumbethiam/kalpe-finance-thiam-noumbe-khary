@@ -1,0 +1,3 @@
+Corrections : 7023, dont devinables : 6638
+Taux, reconnaissance du commerce seule : 0.9904
+Taux, avec repli par catégorie initiale : 1.0000
