@@ -10,7 +10,9 @@
 <section class="carte">
   <div class="choix-mois">
     {% if precedent %}<a href="/?mois={{ precedent }}" aria-label="Voir {{ precedent|mois_long }}">‹</a>{% endif %}
-    <b>{{ choisi|mois_long|capitalize }}</b>
+    <form method="get" action="/"><select name="mois" aria-label="Choisir le mois" onchange="this.form.submit()" autocomplete="off">
+    {% for m in tous_les_mois %}<option value="{{ m }}" {% if m == choisi %}selected{% endif %}>{{ m|mois_long|capitalize }}</option>{% endfor %}
+    </select><noscript><button>Voir</button></noscript></form>
     {% if suivant %}<a href="/?mois={{ suivant }}" aria-label="Voir {{ suivant|mois_long }}">›</a>{% endif %}
   </div>
   <p class="total">{{ total|fcfa }}</p>

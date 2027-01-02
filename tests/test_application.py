@@ -205,3 +205,6 @@ def test_accueil_montre_les_derniers_mois(nouveau_client):
     page = client.get("/?mois=2026-05").text
     assert "Vos 6 derniers mois" in page and page.count('<li><a href="/?mois=') == 6
     assert '<a href="/?mois=2026-05" aria-current="true"' in page
+    # La liste propose tous les mois, et le mois affiché y est sélectionné.
+    assert '<option value="2026-05" selected>Mai 2026</option>' in page
+    assert '<option value="2026-01" >Janvier 2026</option>' in page

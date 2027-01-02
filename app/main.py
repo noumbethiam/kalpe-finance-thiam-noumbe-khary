@@ -180,6 +180,7 @@ def accueil(requete: Request, mois: str = "",
                 precedent=choisi - 1 if choisi > premier else None,
                 suivant=choisi + 1 if choisi < dernier else None,
                 total=int(depenses[choisi].sum()), derniers_mois=depenses.sum().tail(6),
+                tous_les_mois=list(depenses.columns)[::-1],
                 budgets=services.etat_budgets(depenses[choisi], plafonds),
                 risques=[a for a in services.alertes(depenses, plafonds, prevision)
                          if a["niveau"] == "risque"])
