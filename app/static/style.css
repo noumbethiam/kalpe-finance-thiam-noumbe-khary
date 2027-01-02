@@ -29,6 +29,19 @@ header :focus-visible { outline-color:#f7d89f }
 .bande .cadre > div { background:var(--pistache); box-shadow:0 0 18px 26px var(--pistache) } .bande img { position:relative; z-index:1 }
 .bande h1 { font-size:26px; margin:0 } .bande p { margin:4px 0 0; font-size:16px }
 
+/* Accueil d'une personne qui n'a pas encore de relevé. L'arrondi blanc ferme la partie verte. */
+.bienvenue { position:relative; overflow:hidden; background:var(--pistache) }
+.bienvenue::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:40px; background:#faf9f5; clip-path:ellipse(75% 100% at 50% 100%) }
+.bienvenue .cadre { display:grid; grid-template-columns:450px minmax(0,1fr); align-items:start }
+.bienvenue .cadre > div { padding:44px 0 } .bienvenue img { display:block; width:640px; max-width:none; height:330px; margin-left:0 }
+.bienvenue h1 { font-size:44px; line-height:1.05; letter-spacing:-.03em; margin:0 0 12px; max-width:9em }
+.bienvenue p { margin:0 0 22px; font-size:18px } .bienvenue .bouton { padding:12px 26px; font-size:17px; background:var(--bordeaux); color:#fff } .bienvenue .bouton:hover { background:#6f323d }
+/* La partie blanche s'arrête après les étapes : le bas de la page redevient vert. */
+body:has(.bienvenue) { background:var(--pistache) } body:has(.bienvenue) main { background:#faf9f5; box-shadow:0 0 0 100vmax #faf9f5; clip-path:inset(0 -100vmax) }
+.etapes { list-style:none; margin:0; padding:20px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 40px }
+.etapes li { display:grid; grid-template-columns:48px 1fr; gap:16px } .etapes b { font-size:17px } .etapes p { margin:3px 0 0; color:var(--doux) }
+.etapes svg { width:48px; height:48px; fill:none; stroke:var(--bordeaux); stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+
 /* Page sans boîtes : un simple trait sépare les parties */
 main.cadre { display:grid; grid-template-columns:minmax(0,1fr); padding-top:12px; padding-bottom:32px }
 .carte { padding:12px 0 } .carte + .carte { border-top:1px solid var(--trait) }
@@ -41,7 +54,12 @@ h2 { font-size:16px; margin:0 0 4px; overflow-wrap:anywhere } h2 small { font-we
 .total { font-size:34px; line-height:1.05; letter-spacing:-.025em; font-weight:700; margin:2px 0 }
 .doux,small { color:var(--doux) } .doux { margin-top:0 } small { font-size:13px }
 .note,.attention,.erreur { margin:0; padding:9px 14px; border-radius:10px; background:var(--jaune) }
-.attention { margin-top:10px } .erreur { background:#fbe9e9; color:#7a2433; font-weight:600; margin-bottom:16px }
+.attention { margin-top:10px } .erreur { background:#f3eced; color:var(--bordeaux); font-weight:600; margin-bottom:16px }
+.alerte { padding:7px 12px; border-radius:10px; background:#f3eced; color:var(--bordeaux); font-size:14px; font-weight:500 } input[aria-invalid] { border-color:var(--bordeaux) }
+
+/* Raison d'un risque de dépassement, sur la page du mois prochain */
+#pourquoi { margin-top:16px } .raison { margin-top:10px; padding:12px 16px; border-radius:10px; background:var(--jaune) }
+.raison h3 { margin:0 0 4px; font-size:16px } .raison p { margin:0 0 6px } .raison p:last-child { margin:0 }
 
 /* Boutons et champs */
 input,select,button,.bouton { font:inherit; color:inherit; min-height:40px; padding:7px 12px; border:1px solid var(--brun); border-radius:10px; background:#fff; max-width:100% }
@@ -52,6 +70,17 @@ button:hover,.bouton:hover { background:#a5ba22 }
 label { font-weight:600 }
 .pile { display:grid; gap:12px; margin:12px 0; max-width:440px } .pile label { display:grid; gap:6px } .pile input,.pile select { width:100%; font-weight:400 }
 .pile button { justify-self:start }
+/* Zone de dépôt des relevés : la vraie case, transparente, couvre toute la zone */
+.pile .depot { position:relative; display:grid; justify-items:center; gap:4px; padding:26px 20px; border:2px dashed #c9a5aa; border-radius:16px; background:#fff; color:var(--bordeaux); text-align:center }
+.pile .depot input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.depot:hover,.depot:focus-within { background:#f3eced; border-color:var(--bordeaux) } .depot small { font-weight:400; overflow-wrap:anywhere } .depot b { font-size:16px }
+/* Suggestions de commerces : même style que les listes de choix */
+.suggestions { position:relative; display:block }
+.suggestions ul { position:absolute; z-index:1; left:0; right:0; top:calc(100% + 6px); max-height:290px; overflow-y:auto; margin:0; padding:6px; list-style:none; border:1px solid #c9a5aa; border-radius:14px; background:#fff; box-shadow:0 10px 28px rgb(43 33 31/.16) }
+.suggestions li { padding:7px 14px; border-radius:9px; font-weight:400; cursor:pointer } .suggestions li:hover { background:#f3eced } .suggestions li[aria-selected] { background:#e2d1d4; font-weight:700 }
+.secret { position:relative; display:block } .secret input { padding-right:52px }
+.secret button { position:absolute; right:3px; top:3px; bottom:3px; width:44px; min-height:0; padding:0; background:none; color:var(--bordeaux) }
+.secret button[hidden] { display:none } .secret button:hover { background:#f3eced } .secret .barre { display:none } .secret button[aria-pressed="true"] .barre { display:inline }
 .filtres { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:12px 0 } .filtres label { display:grid; gap:6px }
 .filtres input,.filtres select { font-weight:400 } .recherche label { flex:1 1 180px } .recherche input,.recherche select { width:100% }
 
@@ -104,7 +133,13 @@ details { margin-top:8px } summary { color:var(--bordeaux); font-weight:600; tex
 th,td { text-align:left; padding:7px 12px 7px 0; border-bottom:1px solid var(--trait) } th.n { text-align:right } tbody th { font-weight:500 } thead th { color:var(--doux); font-weight:600 }
 .pages { display:flex; gap:18px; margin-top:18px }
 
+@media (max-width:1100px) {
+  .bienvenue::after { height:22px }
+  .bienvenue .cadre { grid-template-columns:minmax(0,1fr) } .bienvenue .cadre > div { padding:28px 0 8px }
+  .bienvenue img { width:100%; max-width:420px; height:auto; margin:0 auto } .bienvenue p { max-width:26em }
+}
 @media (max-width:760px) {
+  .bienvenue h1 { font-size:34px } .etapes { grid-template-columns:minmax(0,1fr) }
   .deux { grid-template-columns:minmax(0,1fr) } .deux > .carte + .carte,.deux > div + .carte { border-top:1px solid var(--trait) }
 }
 @media (max-width:560px) {

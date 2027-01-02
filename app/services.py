@@ -168,3 +168,17 @@ def alertes(depenses: pd.DataFrame, plafonds: dict[str, int], prevision: dict[st
             resultat.append({"categorie": categorie, "niveau": "risque",
                              "montant": prevision[categorie], "plafond": plafond})
     return sorted(resultat, key=lambda a: (a["niveau"], a["plafond"] - a["montant"]))
+
+
+def expliquer(depenses: pd.DataFrame, alerte: dict, cible: pd.Period) -> dict:
+    """La vraie raison d'un risque, tirée du calcul : les habitudes, la saison, ou les deux."""
+    categorie, prevu, plafond = alerte["categorie"], alerte["montant"], alerte["plafond"]
+    facteur = charger_saison()[categorie][cible.month]
+    mois_normal = prevu / facteur    # la prévision, sans l'effet de la saison
+    recents = depenses.loc[categorie].iloc[-6:]
+    return {"categorie": categorie, "prevu": prevu, "plafond": plafond, "ecart": prevu - plafond,
+            "habitude": mois_normal > plafond,
+            "hausse_saison": round(100 * (facteur - 1)) if facteur >= 1.1 or mois_normal <= plafond else 0,
+            "mois_au_dessus": [m for m, montant in recents.items() if montant > plafond],
+            "nb_recents": len(recents),
+            "trop_bas": mois_normal > 2 * plafond}

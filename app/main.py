@@ -212,9 +212,12 @@ def page_prevision(requete: Request, budgets: str = "",
         return page(requete, "prevision.html", vide=True)
     dernier = depenses.columns[-1]
     prevision = services.prevoir(depenses, dernier + 1)
-    return page(requete, "prevision.html", vide=False, cible=dernier + 1, dernier=dernier,
+    plafonds = services.plafonds_de(bdd, utilisateur.id)
+    risques = [services.expliquer(depenses, a, dernier + 1)
+               for a in services.alertes(depenses, plafonds, prevision) if a["niveau"] == "risque"]
+    return page(requete, "prevision.html", vide=False, cible=dernier + 1, dernier=dernier, risques=risques,
                 prevision=prevision, total=sum(prevision.values()), nb_mois=depenses.shape[1],
-                depenses=depenses[dernier], plafonds=services.plafonds_de(bdd, utilisateur.id),
+                depenses=depenses[dernier], plafonds=plafonds,
                 ouvrir_budgets=bool(budgets))
 
 

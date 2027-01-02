@@ -1,10 +1,13 @@
 import re
 import time
 
+import pandas as pd
 import pytest
 from sqlalchemy import func, select
 
+from app import services
 from app.base import FabriqueSession, Transaction, Utilisateur
+from ml.config import DEPENSES
 
 ENTETE = "Transaction ID,Timestamp,Description,Amount,Currency\n"
 
@@ -208,3 +211,34 @@ def test_accueil_montre_les_derniers_mois(nouveau_client):
     # La liste propose tous les mois, et le mois affiché y est sélectionné.
     assert '<option value="2026-05" selected>Mai 2026</option>' in page
     assert '<option value="2026-01" >Janvier 2026</option>' in page
+
+
+def test_le_pourquoi_suit_la_situation_de_la_personne():
+    mois = pd.period_range("2026-02", "2026-06", freq="M")
+
+    def raison(montants, plafond, cible="2026-07"):
+        depenses = pd.DataFrame(0, index=DEPENSES, columns=mois)
+        depenses.loc["TRANSP"] = montants
+        cible = pd.Period(cible)
+        risque = {"categorie": "TRANSP", "plafond": plafond,
+                  "montant": services.prevoir(depenses, cible)["TRANSP"]}
+        assert risque["montant"] > plafond
+        return services.expliquer(depenses, risque, cible)
+
+    toujours = raison([30_000] * 5, 20_000)
+    assert toujours["habitude"] and len(toujours["mois_au_dessus"]) == 5 and not toujours["trop_bas"]
+    parfois = raison([10_000, 30_000, 10_000, 30_000, 30_000], 20_000)
+    assert [m.month for m in parfois["mois_au_dessus"]] == [3, 5, 6]
+    assert raison([30_000] * 5, 200)["trop_bas"]
+    # En août, le transport coûte plus cher : seul ce mois-là fait dépasser.
+    saison = raison([20_000] * 5, 25_000, cible="2026-08")
+    assert not saison["habitude"] and saison["hausse_saison"] > 30 and not saison["mois_au_dessus"]
+
+
+def test_le_pourquoi_est_ecrit_en_mots(nouveau_client):
+    client = nouveau_client("awa@test.sn")
+    client.importer("U0601_wave_mars_juin.csv")
+    assert "Que faire ?" not in client.get("/prevision").text
+    client.post("/plafonds", "/prevision", categorie="ALIM", montant="100")
+    page = client.get("/prevision").text
+    assert "Que faire ?" in page and "très bas par rapport à vos habitudes" in page

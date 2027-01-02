@@ -3,7 +3,7 @@
 {% block bande %}<div><a class="retour" href="/">← Retour à l'accueil</a><h1>Vos opérations</h1><p>Une catégorie est fausse ? Changez-la, nous retiendrons votre choix.</p></div>{% endblock %}
 {% block contenu %}
 <section class="carte"><form class="filtres recherche" method="get">
-  <label>Rechercher un commerce <input type="search" name="q" value="{{ q }}" list="commerces" placeholder="ex. : marché, station, taxi" autocomplete="off"></label>
+  <label>Rechercher un commerce <span class="suggestions"><input type="search" name="q" value="{{ q }}" list="commerces" placeholder="ex. : marché, station, taxi" autocomplete="off"></span></label>
   <datalist id="commerces">{% for nom in commerces %}<option value="{{ nom }}">{% endfor %}</datalist>
   <label>Catégorie <select name="categorie"><option value="">Toutes</option>
   {% for code, nom, _ in categories %}<option value="{{ code }}" {% if code == categorie %}selected{% endif %}>{{ nom }}</option>{% endfor %}

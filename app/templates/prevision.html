@@ -9,8 +9,17 @@
 <p class="total">{{ total|fcfa }}</p>
 <p class="doux">C'est une estimation. La dépense réelle est souvent plus élevée.</p>
 {% if nb_mois < 6 %}<p class="attention"><b>Prévision fragile.</b> Elle repose sur {{ nb_mois }} mois d'historique seulement.</p>{% endif %}
-{% for code, prevu in prevision.items() %}{% if plafonds.get(code) and prevu > plafonds[code] %}
-<p class="attention"><b>Attention : {{ NOMS[code] }}.</b> Votre budget devrait être dépassé de {{ (prevu - plafonds[code])|fcfa }}.</p>{% endif %}{% endfor %}
+{% if risques %}<div id="pourquoi"><h2>Pourquoi vous risquez de dépasser</h2>
+{% for r in risques %}{% set nom_mois = cible|mois_long %}{% set depasses = r.mois_au_dessus %}
+<div class="raison"><h3>{{ NOMS[r.categorie] }}</h3>
+<p>{% if r.habitude %}{% if depasses|length == r.nb_recents and r.nb_recents > 1 %}Vous avez dépensé plus que votre budget pendant chacun de vos {{ r.nb_recents }} derniers mois.
+{% elif depasses %}Vous avez déjà dépensé plus que votre budget en {% for m in depasses %}{{ (m|mois_long).split(" ")[0] }}{% if loop.revindex == 2 %} et {% elif not loop.last %}, {% endif %}{% endfor %}.
+{% else %}Vos dépenses habituelles sont proches de votre budget.
+{% endif %}{% if r.hausse_saison %}En plus, cette dépense augmente souvent en {{ nom_mois.split(" ")[0] }}.{% else %}Si vous continuez comme d'habitude, il risque d'être {{ "encore " if depasses }}dépassé.{% endif %}
+{% else %}Dans un mois normal, vous restez dans votre budget. Mais en {{ nom_mois.split(" ")[0] }}, cette dépense augmente {% if r.hausse_saison < 5 %}un peu{% else %}souvent, d'environ {{ r.hausse_saison }} %{% endif %}.{% endif %}</p>
+<p><b>Que faire ?</b> {% if r.trop_bas %}Votre budget de {{ r.plafond|fcfa }} est très bas par rapport à vos habitudes. Vous pouvez <a href="/prevision?budgets=1#budgets">le changer</a>.
+{% else %}Essayez de dépenser environ {{ r.ecart|fcfa }} de moins que prévu, ou <a href="/prevision?budgets=1#budgets">changez ce budget</a>.{% endif %}</p>
+<p><a href="/transactions?categorie={{ r.categorie }}">Voir ces dépenses</a></p></div>{% endfor %}</div>{% endif %}
 </section>
 <section class="carte"><h2>Prévu pour chaque catégorie</h2>
 <ul class="prevus">{% for avec_budget in [true, false] %}{% for code, prevu in prevision.items() if (code in plafonds) == avec_budget %}
@@ -25,13 +34,11 @@
 <input id="b-{{ code }}" name="montant" inputmode="numeric" value="{{ plafonds.get(code) or '' }}" placeholder="aucun">
 <button class="secondaire">Fixer</button></form></li>{% endfor %}</ul></details>
 <details><summary>Comment ce calcul est fait</summary>
-<p>Pour chaque catégorie, nous prenons la médiane de vos mois passés, corrigée de la saison. Une dépense
-exceptionnelle ne gonfle donc pas le mois suivant, mais elle n'est pas annoncée non plus.</p>
-<ul><li>Le total est plutôt un minimum : lors de nos essais, il était le plus souvent 20 à 30 % sous la dépense réelle, car les dépenses rares (santé, études) comptent souvent pour 0 F.</li>
-<li>Une catégorie utilisée moins d'un mois sur deux peut afficher 0 F.</li>
-<li>Les fêtes suivent le calendrier lunaire : un mois de Tabaski peut dépasser nettement la prévision.</li>
-<li>Sur les données de test internes, l'écart moyen atteint environ la moitié du montant réel d'une catégorie.
-Fiez-vous à l'ordre de grandeur.</li></ul></details>
+<p>Nous regardons vos mois passés pour trouver ce que vous dépensez dans un mois normal. Ce montant est une
+estimation : vous pouvez dépenser plus ou moins.</p>
+<p>Prévoyez un peu plus :</p>
+<ul><li>s'il y a une fête, comme la Tabaski ;</li>
+<li>si vous attendez une dépense rare, comme des soins ou des frais d'études. Elle est souvent comptée à 0 F.</li></ul></details>
 </section></div>
 {% endif %}
 {% endblock %}

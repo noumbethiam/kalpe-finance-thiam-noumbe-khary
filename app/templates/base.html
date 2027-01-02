@@ -5,6 +5,7 @@
 <title>{% block titre %}Kalpé Finance{% endblock %}</title>
 <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/champs.js" defer></script>
 </head>
 <body>
 <header><div class="cadre">
@@ -18,7 +19,7 @@
   <form class="sortie" method="post" action="/deconnexion"><input type="hidden" name="jeton" value="{{ jeton }}">
     <button>Se déconnecter</button></form>{% endif %}
 </div></header>
-<div class="bande"><div class="cadre">{% block bande %}{% endblock %}</div></div>
+{% block haut %}<div class="bande"><div class="cadre">{% block bande %}{% endblock %}</div></div>{% endblock %}
 <main class="cadre">
 {% if message %}<p class="note" role="status">{{ message }}</p>{% endif %}
 {% block contenu %}{% endblock %}
